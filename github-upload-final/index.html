@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Today's Hour Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background" aria-hidden="true"></div>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <h1>Today's Hour Tracker</h1>
+        <p class="kicker">Every Hour Counts</p>
+        <div class="date-time glass-panel">
+          <span id="todayDate">Today</span>
+          <strong id="currentTime">00:00:00</strong>
+        </div>
+      </header>
+
+      <section class="progress-card glass-panel" aria-labelledby="progressTitle">
+        <div class="progress-top">
+          <div>
+            <p id="progressTitle" class="section-label">Completed</p>
+            <h2><span id="completedCount">0</span> / 24 Hours</h2>
+          </div>
+          <div class="percent-pill">
+            <span id="percentageText">0%</span>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="tracker-section" aria-labelledby="trackerTitle">
+        <div class="section-heading">
+          <p class="section-label">Hourly Tracker</p>
+          <h2 id="trackerTitle">24 Focus Hours</h2>
+        </div>
+        <div id="hourGrid" class="hour-grid"></div>
+      </section>
+    </main>
+
+    <div id="successPopup" class="popup-wrap" aria-hidden="true">
+      <div class="popup-backdrop" data-close-popup></div>
+      <section
+        class="success-popup glass-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="popupTitle"
+      >
+        <button class="popup-close" type="button" data-close-popup aria-label="Close popup">
+          &times;
+        </button>
+        <img class="popup-image" src="popup.webp" alt="" aria-hidden="true" />
+        <h2 id="popupTitle">You have successfully completed one hour.</h2>
+        <p class="sinhala">
+          නියමයි! 🎉<br />
+          චූටි, ඔයා තවත් පැයක් complete කරා.<br />
+          දැන් ඔක්කොම complete කරලා තියෙන්නේ<br />
+          <strong id="popupHours">1 Hour.</strong>
+        </p>
+        <p id="allDoneMessage" class="all-done" hidden>
+          🔥 Amazing!<br />
+          You completed all 24 hours today!
+        </p>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
